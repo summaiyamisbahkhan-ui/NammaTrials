@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover hidden gems, peaceful nature spots and local attractions around Bengaluru.">
+  <title>Smart Local Explorer | Bengaluru</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">Namma<span>Trials</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#explore">Explore Places</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <span id="welcomeUser" class="welcome-user"></span>
+      <button id="logoutButton" class="nav-button logout-button" type="button" hidden>Logout</button>
+      <a href="#explore" class="nav-button">Explore Now</a>
+    </div>
+  </header>
+
+  <section id="loginOverlay" class="login-overlay" aria-labelledby="loginTitle">
+    <form id="loginForm" class="login-card">
+      <p class="eyebrow">WELCOME TO NAMMATRIALS</p>
+      <h1 id="loginTitle">Sign in to explore</h1>
+      <p class="login-description">Enter your details to continue discovering Bengaluru.</p>
+      <label for="loginName">Your name</label>
+      <input id="loginName" name="name" type="text" placeholder="Enter your name" required maxlength="50">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" name="email" type="email" placeholder="Enter your email" required>
+      <button class="primary-button login-submit" type="submit">Continue</button>
+      <p class="login-note">Demo sign-in for this project. Use a test email; this is not secure account authentication.</p>
+    </form>
+  </section>
+
+  <main id="mainContent">
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">YOUR CITY, YOUR ADVENTURE</p>
+        <h1>Discover Bengaluru<br>Beyond the Usual.</h1>
+        <p class="hero-description">
+          Find peaceful escapes, hidden gems and amazing local places
+          waiting to be explored.
+        </p>
+        <a href="#explore" class="primary-button">Discover Places →</a>
+      </div>
+      <div class="hero-note">
+        <span>📍</span>
+        <div>
+          <strong>Explore locally</strong>
+          <p>Discover a different side of Bengaluru</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore-section" id="explore">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MADE FOR CURIOUS EXPLORERS</p>
+          <h2>Find your next escape</h2>
+          <p class="muted">Places worth discovering, beyond the usual tourist spots.</p>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search places, areas or experiences..."
+          aria-label="Search tourist places"
+        >
+        <button id="searchButton" type="button">Search</button>
+      </div>
+
+      <div class="category-list" id="categoryList">
+        <button class="category active" data-category="All">All places</button>
+        <button class="category" data-category="Nature">🌿 Nature</button>
+        <button class="category" data-category="Art and Culture">🎨 Art and Culture</button>
+        <button class="category" data-category="Meditation and Spirituality">🧘 Meditation and Spirituality</button>
+        <button class="category" data-category="Adventure">⛰️ Adventure</button>
+      </div>
+
+      <div class="results-heading">
+        <h3>Places to explore</h3>
+        <span id="resultsCount" aria-live="polite"></span>
+      </div>
+
+      <div class="places-grid" id="placesGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No places found</h3>
+        <p>Try another search term or select a different category.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <p class="eyebrow">EXPLORE DIFFERENTLY</p>
+      <h2>Your city has more stories to tell.</h2>
+      <p>
+        Smart Local Explorer helps people discover local destinations,
+        plan simple outings and find places they might otherwise miss.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home" class="logo">Explore<span>BLR</span></a>
+    <p>Made for explorers of Bengaluru.</p>
+    <p class="footer-small">Always check access, timings and local rules before visiting.</p>
+  </footer>
+
+  <dialog id="placeDialog" class="place-dialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Close details">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+</body>
+</html>
