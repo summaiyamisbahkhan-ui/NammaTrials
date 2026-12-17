@@ -1,4 +1,11 @@
+const SUPABASE_URL = "https://xddgncggepezmsgkztmd.supabase.co";
 
+const SUPABASE_KEY = "YOUR_FULL_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 const places = [
   {
     id: 1,
