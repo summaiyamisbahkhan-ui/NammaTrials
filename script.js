@@ -175,27 +175,37 @@ function updateLoginState() {
   logoutButton.hidden = !loggedIn;
 }
 
-function getReviews(placeId) {
-  try {
-    const allReviews = JSON.parse(localStorage.getItem("nammaTrialsReviews") || "{}");
-    return Array.isArray(allReviews[placeId]) ? allReviews[placeId] : [];
-  } catch {
+async function getReviews(placeId) {
+  const { data, error } = await supabaseClient
+    .from("reviews")
+    .select("*")
+    .eq("place_id", Number(placeId))
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
     return [];
   }
+
+  return data || [];
 }
 
-function renderReviews(placeId) {
-  const reviews = getReviews(placeId);
-  if (!reviews.length) return '<p class="no-reviews">No reviews yet. Be the first to share your experience.</p>';
+function renderReviews(reviews) {
+  if (!reviews.length) {
+    return '<p class="no-reviews">No reviews yet. Be the first to share your experience.</p>';
+  }
+
   return reviews.map(review => `
     <article class="review-item">
-      <div class="review-heading"><strong>${escapeHTML(review.name)}</strong><span>${"★".repeat(review.rating)}${"☆".repeat(5-review.rating)}</span></div>
+      <div class="review-heading">
+        <strong>${escapeHTML(review.name)}</strong>
+        <span>${"★".repeat(review.rating)}${"☆".repeat(5-review.rating)}</span>
+      </div>
       <p>${escapeHTML(review.comment)}</p>
-      <small>${escapeHTML(review.date)}</small>
+      <small>${escapeHTML(new Date(review.created_at).toLocaleDateString())}</small>
     </article>
   `).join("");
 }
-
 function renderPlaces() {
   const query = searchInput.value.trim().toLowerCase();
 
@@ -348,28 +358,50 @@ function showPlaceDetails(id) {
         rel="noopener noreferrer"
       >Open in Google Maps ↗</a>
 
-      <section class="reviews-section">
-        <h3>Visitor reviews</h3>
-        <div id="reviewsList">${renderReviews(place.id)}</div>
-        <form id="reviewForm" class="review-form" data-place-id="${place.id}">
-          <label for="reviewRating">Your rating</label>
-          <select id="reviewRating" name="rating" required>
-            <option value="">Choose a rating</option>
-            <option value="5">★★★★★ - Excellent</option>
-            <option value="4">★★★★ - Very good</option>
-            <option value="3">★★★ - Good</option>
-            <option value="2">★★ - Fair</option>
-            <option value="1">★ - Needs improvement</option>
-          </select>
-          <label for="reviewComment">Your review</label>
-          <textarea id="reviewComment" name="comment" rows="3" maxlength="500" placeholder="Share your experience..." required></textarea>
-          <button class="review-submit" type="submit">Submit review</button>
-        </form>
-      </section>
-    </div>
+     <section class="reviews-section">
+  <h3>Visitor reviews</h3>
+
+  <div id="reviewsList">
+    Loading reviews...
+  </div>
+
+  <form
+    id="reviewForm"
+    class="review-form"
+    data-place-id="${place.id}"
+  >
+    <label for="reviewRating">Your rating</label>
+
+    <select id="reviewRating" name="rating" required>
+      <option value="">Choose a rating</option>
+      <option value="5">★★★★★ - Excellent</option>
+      <option value="4">★★★★ - Very good</option>
+      <option value="3">★★★ - Good</option>
+      <option value="2">★★ - Fair</option>
+      <option value="1">★ - Needs improvement</option>
+    </select>
+
+    <label for="reviewComment">Your review</label>
+
+    <textarea
+      id="reviewComment"
+      name="comment"
+      rows="3"
+      maxlength="500"
+      placeholder="Share your experience..."
+      required
+    ></textarea>
+
+    <button class="review-submit" type="submit">
+      Submit review
+    </button>
+  </form>
+</section>
   `;
 
   placeDialog.showModal();
+
+loadPlaceReviews(place.id);
 }
 
 searchInput.addEventListener("input", renderPlaces);
