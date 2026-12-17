@@ -470,31 +470,86 @@ logoutButton.addEventListener("click", () => {
 });
 
 // Save a review separately for the selected place on this browser.
-dialogContent.addEventListener("submit", event => {
+
+dialogContent.addEventListener("submit", async event => {
+
   if (event.target.id !== "reviewForm") return;
+
   event.preventDefault();
+
   const user = getCurrentUser();
+
   if (!user) {
     alert("Please sign in before submitting a review.");
     return;
   }
+
   const form = event.target;
-  const placeId = form.dataset.placeId;
+
+  const placeId = Number(form.dataset.placeId);
   const rating = Number(form.elements.rating.value);
   const comment = form.elements.comment.value.trim();
-  if (!rating || !comment) return;
-  const allReviews = JSON.parse(localStorage.getItem("nammaTrialsReviews") || "{}");
-  if (!Array.isArray(allReviews[placeId])) allReviews[placeId] = [];
-  allReviews[placeId].unshift({
-    name: user.name,
-    rating,
-    comment,
-    date: new Date().toLocaleDateString()
-  });
-  localStorage.setItem("nammaTrialsReviews", JSON.stringify(allReviews));
-  document.getElementById("reviewsList").innerHTML = renderReviews(placeId);
-  form.reset();
+
+  if (
+    !Number.isInteger(placeId) ||
+    !Number.isInteger(rating) ||
+    rating < 1 ||
+    rating > 5 ||
+    !comment ||
+    comment.length > 500
+  ) {
+    alert("Please enter a valid rating and review.");
+    return;
+  }
+
+  const submitButton = form.querySelector(".review-submit");
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+
+  try {
+
+    // Save review to Supabase
+    const { error } = await supabaseClient
+      .from("reviews")
+      .insert([
+        {
+          place_id: placeId,
+          name: user.name,
+          rating: rating,
+          comment: comment
+        }
+      ]);
+
+    if (error) {
+      throw error;
+    }
+
+    // Clear the form
+    form.reset();
+
+    // Reload public reviews
+    await loadPlaceReviews(placeId);
+
+    alert("Your review has been submitted successfully!");
+
+  } catch (error) {
+
+    console.error("Review submission error:", error);
+
+    alert("Unable to submit your review. Please try again.");
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit review";
+
+  }
+
 });
+
+updateLoginState();
+renderPlaces();
 
 updateLoginState();
 renderPlaces();
