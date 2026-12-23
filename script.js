@@ -1,6 +1,5 @@
-const SUPABASE_URL = "https://xddgncggepezmsgkztmd.supabase.co";
-
-const SUPABASE_KEY = "YOUR_FULL_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://kqgutunbpebijdsszigv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_M_NfxLr2T1N-qaPmVgf0XQ_pVSHY7MY";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -70,41 +69,44 @@ const places = [
     Map: "https://www.google.com/maps/search/?api=1&query=Gallery+G%2C+Maini+Sadan%2C+38+Lavelle+Road%2C+Bengaluru+560001"
   },
   {
-    id: 4,
-    name: "Prath",
-    area: "Near Yelahanka",
-    category: "Nature",
-    description: "A green outdoor area to explore when public access is permitted.",
-    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
-    cost: "Check local costs",
-    bestTime: "Morning",
-    duration: "1–2 hours",
-    location: "Avalahalli Forest, Bengaluru"
-  },
-  {
-    id: 5,
-    name: "Nandi Hills",
-    area: "Near Bengaluru",
-    category: "Adventure",
-    description: "A popular hill destination with scenic views and outdoor activities.",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
-    cost: "Check current entry fees",
-    bestTime: "Early morning",
-    duration: "Half day",
-    location: "Nandi Hills, Karnataka"
-  },
-  {
-    id: 6,
-    name: "Lakeside Escape",
-    area: "Bengaluru region",
-    category: "Lakes",
-    description: "A sample destination card. Replace this entry with a real, verified local place.",
-    image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
-    cost: "To be verified",
-    bestTime: "To be verified",
-    duration: "To be verified",
-    location: "Replace with the verified lake name and address"
-  }
+  id: 4,
+  name: "Bannerghatta Hills",
+  area: "Bannerughatta, Bannerghatta Road, Bengaluru, Karnataka 560083",
+  category: "Nature & Hills",
+  description: "Explore the natural beauty of Bannerghatta Hills, a peaceful hill area offering scenic surroundings and a refreshing outdoor experience.",
+  image: "images/Bannerghatta.jpg",
+  images: [
+    "images/Bannerghatta 1.jpg",
+    "images/Bannerghatta 2.jpg",
+    "images/Bannerghatta 3.jpg",
+    "images/Bannerghatta 4.jpg",
+    "images/Bannerghatta 5.jpg"
+  ],
+  cost: "Check local access conditions",
+  bestTime: "Early morning",
+  duration: "1–2 hours",
+  location: "Bannerghatta Hills, Bannerughatta, Bengaluru, Karnataka 560083",
+  Map: "https://www.google.com/maps/search/?api=1&query=12.81419%2C77.57571"
+},
+{
+  id: 5,
+  name: "White Hills",
+  area: "Bettahalsoor, North Bengaluru, Karnataka 562157",
+  category: "Nature and Landscape",
+  description: "White Hills, also known locally as Mini Ladakh, is a rocky landscape near Bettahalsoor featuring distinctive white rock formations.",
+  image: "images/White Hills.jpg",
+  images: [
+    "images/White Hills1.jpg",
+    "images/White Hills2.jpg",
+    "images/White Hills3.jpg",
+    "images/White Hills4.jpg",
+  ],
+  cost: "Check local access conditions",
+  bestTime: "Daylight hours, subject to permitted access",
+  duration: "Check locally",
+  location: "Bettahalsoor, Karnataka 562157",
+  Map: "https://www.google.com/maps/search/?api=1&query=5J7F%2B98G+Bettahalsoor+Karnataka"
+},
 ];
 
 const placesGrid = document.getElementById("placesGrid");
@@ -189,7 +191,28 @@ async function getReviews(placeId) {
 
   return data || [];
 }
+async function loadPlaceReviews(placeId) {
+  const reviewsList = document.getElementById("reviewsList");
 
+  if (!reviewsList) return;
+
+  reviewsList.innerHTML = "Loading reviews...";
+
+  const reviews = await getReviews(placeId);
+
+  if (reviews.length === 0) {
+    reviewsList.innerHTML = "<p>No reviews yet. Be the first to review!</p>";
+    return;
+  }
+
+  reviewsList.innerHTML = reviews.map(review => `
+    <div class="review-item">
+      <strong>${escapeHTML(review.name)}</strong>
+      <p>${"★".repeat(Number(review.rating))}</p>
+      <p>${escapeHTML(review.comment)}</p>
+    </div>
+  `).join("");
+}
 function renderReviews(reviews) {
   if (!reviews.length) {
     return '<p class="no-reviews">No reviews yet. Be the first to share your experience.</p>';
@@ -277,18 +300,16 @@ function renderPlaces() {
     `;
   }).join("");
 
-  // Show a message if an image cannot load.
-  placesGrid.querySelectorAll(".place-image").forEach(image => {
+// Show a message if an image cannot load.
+placesGrid.querySelectorAll(".place-image").forEach(image => {
     image.addEventListener("error", () => {
       image.alt = "Image unavailable. Destination: " +
         image.closest(".place-card").querySelector("h3").textContent;
       image.style.visibility = "hidden";
     }, { once: true });
-  });
+});
 }
-
-
-function showPlaceDetails(id) {
+function showPlaceDetails(id){
   const place = places.find(item => item.id === Number(id));
 
   if (!place) return;
@@ -455,14 +476,20 @@ placeDialog.addEventListener("click", event => {
   }
 });
 
+
 loginForm.addEventListener("submit", event => {
-  event.preventDefault();
-  const name = document.getElementById("loginName").value.trim();
-  const email = document.getElementById("loginEmail").value.trim();
-  if (!name || !email) return;
-  localStorage.setItem("nammaTrialsUser", JSON.stringify({ name, email }));
-  updateLoginState();
+    event.preventDefault();
+    const name = document.getElementById("loginName").value.trim();
+    const email = document.getElementById("loginEmail").value.trim();
+    if (!name || !email) return;
+    localStorage.setItem(
+        "nammaTrialsUser",
+        JSON.stringify({ name, email })
+    );
+
+    updateLoginState();
 });
+
 
 logoutButton.addEventListener("click", () => {
   localStorage.removeItem("nammaTrialsUser");

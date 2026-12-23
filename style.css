@@ -685,3 +685,36 @@ body.login-active { overflow: hidden; }
   .nav-actions { width: 100%; justify-content: flex-end; }
   .login-card { padding: 26px 22px; }
 }
+.login-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    isolation: isolate;
+}
+
+.login-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.login-card {
+    position: relative;
+    z-index: 2;
+}
+
+/* Fix login screen not hiding after successful login */
+#loginOverlay[hidden] {
+    display: none !important;
+}
+
+

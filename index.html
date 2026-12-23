@@ -7,8 +7,6 @@
   <title>Smart Local Explorer | Bengaluru</title>
   <link rel="stylesheet" href="style.css?v=2">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js" defer></script>
 </head>
 <body>
 
@@ -27,6 +25,9 @@
   </header>
 
   <section id="loginOverlay" class="login-overlay" aria-labelledby="loginTitle">
+    <video class="login-bg-video" autoplay muted loop playsinline>
+    <source src="videos/login-animation.mp4" type="video/mp4">
+</video>
     <form id="loginForm" class="login-card">
       <p class="eyebrow">WELCOME TO NAMMATRIALS</p>
       <h1 id="loginTitle">Sign in to explore</h1>
@@ -121,6 +122,7 @@
     <button class="dialog-close" id="closeDialog" aria-label="Close details">×</button>
     <div id="dialogContent"></div>
   </dialog>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 </body>
 </html>
